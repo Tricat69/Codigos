@@ -1,0 +1,98 @@
+#tarea 
+// 1. Definición de la Clase
+class Miembro {
+    constructor(id, nombre, genero) {
+        this.id = id;
+        this.nombre = nombre;
+        this.genero = genero;
+    }
+}
+
+// 2. Arreglo global para almacenar los objetos
+let listaMiembros = [];
+
+// Función para agregar (Contexto de clase anterior)
+function agregarMiembro() {
+    let id = document.getElementById("boxId").value;
+    let nombre = document.getElementById("boxName").value;
+    let genero = document.querySelector('input[name="genre"]:checked').value;
+
+    if (id && nombre) {
+        let nuevoMiembro = new Miembro(id, nombre, genero);
+        listaMiembros.push(nuevoMiembro);
+        alert("Miembro agregado con éxito.");
+        limpiarFormulario();
+    } else {
+        alert("Por favor, complete los campos.");
+    }
+}
+
+// --- NUEVAS TRANSACCIONES: ELIMINACIÓN Y ACTUALIZACIÓN ---
+
+/**
+ * Transacción: ELIMINAR
+ * Busca un miembro por ID y lo remueve del arreglo.
+ */
+function eliminarMiembro() {
+    let idBuscar = document.getElementById("boxId").value;
+    
+    // Encontrar el índice del objeto con ese ID
+    let indice = listaMiembros.findIndex(m => m.id === idBuscar);
+
+    if (indice !== -1) {
+        let confirmado = confirm(`¿Está seguro de eliminar a ${listaMiembros[indice].nombre}?`);
+        if (confirmado) {
+            listaMiembros.splice(indice, 1);
+            alert("Miembro eliminado correctamente.");
+            limpiarFormulario();
+        }
+    } else {
+        alert("No se encontró ningún miembro con ese ID.");
+    }
+}
+
+/**
+ * Transacción: ACTUALIZAR
+ * Busca por ID y reemplaza los datos del objeto existente.
+ */
+function actualizarMiembro() {
+    let idBuscar = document.getElementById("boxId").value;
+    let miembro = listaMiembros.find(m => m.id === idBuscar);
+
+    if (miembro) {
+        // Actualizamos los atributos del objeto encontrado
+        miembro.nombre = document.getElementById("boxName").value;
+        miembro.genero = document.querySelector('input[name="genre"]:checked').value;
+        
+        alert("Información actualizada correctamente.");
+    } else {
+        alert("El ID no existe. Use 'Agregar' para nuevos registros.");
+    }
+}
+
+// Utilidad para limpiar los inputs
+function limpiarFormulario() {
+    document.getElementById("boxId").value = "";
+    document.getElementById("boxName").value = "";
+}
+
+// Función requerida por tu <body onload="">
+function loadList() {
+    console.log("Sistema de gestión de miembros listo.");
+}
+
+
+
+<form>
+    <input type="text" id="boxId" placeholder="Ingrese su ID"><br/>
+    <input type="text" id="boxName" placeholder="Ingrese su Nombre"><br/>
+    <input type="radio" name="genre" value="Femenino" checked>Femenino
+    <input type="radio" name="genre" value="Masculino">Masculino<br/>
+    
+    <input type="button" value="Agregar Miembro" onclick="agregarMiembro();">
+    <input type="button" value="Ver Miembros" onclick="verMiembroVentana();"><br/>
+    
+    <input type="button" value="Actualizar" onclick="actualizarMiembro();" style="background-color: #ffc107;">
+    <input type="button" value="Eliminar" onclick="eliminarMiembro();" style="background-color: #dc3545; color: white;">
+</form>
+
